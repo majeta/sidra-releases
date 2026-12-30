@@ -1,0 +1,20 @@
+# One-time: publish Sidra 1.8.0 build 16. Lives only on a temporary branch.
+name: Publish build 16
+on:
+  push:
+    branches: [claude/publish-build-16]
+permissions:
+  contents: write
+concurrency: publish-build-16
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash .github/publish-build-16.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
